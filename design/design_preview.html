@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>汪汪指针 DogPaw Cursors · 设计稿 v2 · 拉布拉多色系</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#F4EDDF;color:#3A2A18;padding:34px 46px;max-width:1250px;margin:0 auto;}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(130deg,#FFF9EC 0%,#F7E7C4 58%,#EFD8A0 100%);border:1px solid #EADDBC;border-radius:22px;padding:32px 40px;box-shadow:0 10px 30px rgba(122,84,40,.12);}
+  .hero-paw{position:absolute;right:-24px;bottom:-52px;width:270px;height:270px;opacity:.32;pointer-events:none;}
+  .hero-paw svg{width:100%;height:100%;}
+  .kicker{font-size:11px;letter-spacing:3px;color:#A8834E;font-weight:700;margin-bottom:10px;}
+  h1{font-size:33px;} h1 span{color:#8a6b3f;font-size:21px;font-weight:600;margin-left:8px;}
+  .sub{margin:10px 0 18px;font-size:13.5px;color:#7a6647;}
+  .switcher{display:flex;gap:10px;flex-wrap:wrap;position:relative;}
+  .swbtn{display:flex;align-items:center;gap:8px;border:1.5px solid #3A2412;background:rgba(255,255,255,.72);border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;font-family:inherit;color:#3A2412;box-shadow:0 2px 5px rgba(122,84,40,.12);}
+  .swbtn i{width:17px;height:17px;border-radius:50%;border:2px solid var(--o);background:var(--f);}
+  .swbtn small{color:#8a7150;font-size:11px;}
+  .swbtn.on{background:#3A2412;color:#FFF6E4;} .swbtn.on small{color:#D8C39A;}
+  h2{font-size:19px;margin:34px 0 12px;border-left:6px solid #D9A441;padding-left:10px;}
+  .concept{background:#fff;border-radius:14px;padding:16px 20px;font-size:13.5px;line-height:2.0;box-shadow:0 2px 8px rgba(62,42,26,.08);}
+  .concept b{color:#a4713a;}
+  .palWrap{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(62,42,26,.08);}
+  .palName{font-size:16px;font-weight:700;} .palDesc{font-size:12.5px;color:#8a7a66;margin:4px 0 14px;}
+  .swatches{display:flex;gap:12px;flex-wrap:wrap;}
+  .sw{width:126px;border-radius:12px;background:#FBF8F2;border:1px solid #F0E6CE;padding:9px;text-align:center;font-size:12px;}
+  .sw .c{height:38px;border-radius:8px;margin-bottom:6px;border:1px solid rgba(0,0,0,.10);}
+  .sw small{color:#9a8a76;display:block;margin-top:2px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px;}
+  .card{background:#fff;border-radius:14px;padding:13px 14px 11px;box-shadow:0 2px 8px rgba(62,42,26,.10);transition:transform .15s,box-shadow .15s;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(62,42,26,.16);}
+  .card h3{font-size:14.5px;display:flex;align-items:center;gap:7px;}
+  .card h3 .no{font-size:10.5px;color:#C0A472;font-weight:700;}
+  .tag{margin-left:auto;font-size:10.5px;background:#EFE3C8;color:#6b5433;border-radius:6px;padding:1px 7px;font-weight:600;}
+  .tag.ani{background:#DDEBCF;color:#4a6b2f;}
+  .stage{display:flex;border-radius:10px;overflow:hidden;margin:8px 0;border:1px solid #eee;}
+  .cell{flex:1;height:128px;display:flex;align-items:center;justify-content:center;}
+  .light{background:#FBF8F2;} .dark{background:#423A32;}
+  .stage svg.big{width:114px;height:114px;display:block;}
+  .real{display:flex;gap:6px;align-items:stretch;margin-bottom:7px;}
+  .real .rb{border-radius:7px;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 0 2px;width:58px;flex:0 0 auto;}
+  .real em{font-style:normal;font-size:9.5px;color:#a08a6a;margin-top:2px;}
+  .real .lbl{font-size:10px;color:#b09a76;align-self:center;writing-mode:vertical-lr;letter-spacing:2px;margin-right:2px;}
+  .meta{font-size:11.5px;color:#8a7a66;line-height:1.7;} .meta b{color:#5d4c3a;}
+  .legend{font-size:12px;color:#8a7a66;margin:6px 0 12px;}
+  .legend i{display:inline-block;width:11px;height:11px;border:2px dashed #e5433d;border-radius:50%;vertical-align:-1px;margin-right:4px;}
+  /* 场景实测 */
+  .win{max-width:880px;background:#fff;border-radius:12px;border:1px solid #E3D5B8;box-shadow:0 14px 34px rgba(62,42,26,.16);margin:0 auto;}
+  .winbar{display:flex;align-items:center;gap:7px;background:#F3E8CF;padding:9px 14px;border-bottom:1px solid #E7DABB;border-radius:11px 11px 0 0;}
+  .dot{width:11px;height:11px;border-radius:50%;} .dr{background:#E96A5C;} .dy{background:#F0C24B;} .dg{background:#7CC06E;}
+  .wt{margin-left:8px;font-size:12.5px;color:#7a6647;}
+  .winbody{position:relative;padding:16px 22px 34px;font-size:13.5px;}
+  .wtool{display:flex;gap:10px;margin-bottom:14px;}
+  .wbtn{position:relative;border:1.5px solid #D8C69E;background:#FBF6E9;border-radius:8px;padding:6px 18px;font-size:13px;color:#6b5638;}
+  .wbtn.pri{background:#7C4B27;border-color:#5d381d;color:#FFF3DC;}
+  .wtext{border:1.5px solid #E4D8BC;border-radius:10px;padding:12px 16px;line-height:2.05;color:#5d4c3a;background:#FFFDF6;margin-bottom:16px;}
+  .hl{background:#F5E5BE;}
+  .wrow{display:flex;align-items:center;gap:18px;}
+  .wlink{color:#2E6FA8;text-decoration:underline;position:relative;}
+  .wprog{position:relative;flex:1;height:14px;border-radius:7px;background:#EFE6D0;border:1px solid #E0D3B2;}
+  .wprog i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#D9A441,#C08A2E);border-radius:7px;}
+  .wpt{font-size:12px;color:#9a8a70;}
+  .winbody .wresize{position:absolute;right:5px;bottom:5px;width:22px;height:22px;background:linear-gradient(135deg,transparent 46%,#C9B78B 46%,#C9B78B 55%,transparent 55%,transparent 64%,#C9B78B 64%,#C9B78B 73%,transparent 73%);}
+  [data-cur]{position:relative;}
+  .pin{position:absolute;left:50%;top:50%;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(40,25,8,.30));z-index:5;}
+  .pin svg{width:100%;height:100%;display:block;}
+  .cap{font-size:12px;color:#9a8a70;text-align:center;margin-top:12px;}
+  /* 动画 */
+  .animRow{display:flex;gap:14px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 2px 8px rgba(62,42,26,.08);align-items:center;flex-wrap:wrap;}
+  .frame svg{width:90px;height:90px;background:#FBF8F2;border:1px solid #eee;border-radius:10px;display:block;}
+  .frame div{font-size:10.5px;color:#9a8a76;text-align:center;margin-top:4px;}
+  .arrow{font-size:18px;color:#C9B88F;}
+  .animNote{font-size:12.5px;color:#8a7a66;line-height:1.95;max-width:310px;}
+  .animNote b{color:#5d4c3a;}
+  .specs{background:#fff;border-radius:14px;padding:16px 20px;font-size:13.5px;line-height:2.05;box-shadow:0 2px 8px rgba(62,42,26,.08);}
+  .specs code{background:#F6EFE0;border-radius:5px;padding:1px 6px;font-size:12px;}
+  .footer{text-align:center;color:#B49F7E;font-size:12px;margin:36px 0 6px;}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-paw" id="heroPaw"></div>
+    <div class="kicker">WINDOWS CURSOR THEME · 设计稿 V2</div>
+    <h1>🐾 汪汪指针<span>DogPaw Cursors</span></h1>
+    <p class="sub">以拉布拉多犬的爪印与毛色为原型的鼠标指针套件 · 15 枚 · 32/48px · .cur + .ani · 点击下方按钮实时切换整套配色</p>
+    <div class="switcher" id="switcher"></div>
+  </div>
+
+  <h2>① 设计理念</h2>
+  <div class="concept">
+    <b>造型</b>：以真实拉布拉多的爪印为原型 —— 中间两趾大、外侧两趾小且微微外撇，下方接倒心形大掌垫。主指针把整只爪子向左上倾斜约 36°，<b>左上趾尖就是热点</b>（点击生效点），并保留一小段"尾巴"暗示经典箭头，方向感与系统箭头一致，不牺牲可用性。<br>
+    <b>配色</b>：抛弃花哨配色，改用<b>拉布拉多毛色系</b>：金黄被毛 × 巧克力肉垫 × 深可可描边，点缀金色只用于进度环与铅笔尾，骨头保持奶油白。全部约 2px 粗描边，浅色 / 深色桌面下都清晰；另备巧克力、黑色两套同构配色，顶部一键切换。<br>
+    <b>趣味</b>：忙碌状态换成<b>旋转的骨头</b>（呼应"狗狗等骨头"），后台运行是爪子 + 金色进度环；十字、缩放、移动类指针中心都藏着一颗巧克力色小爪垫彩蛋。
+  </div>
+
+  <h2>② 配色 · 拉布拉多三方案</h2>
+  <div class="palWrap">
+    <div id="palMain"></div>
+    <div style="font-size:12px;color:#9a8a76;margin-top:12px;">▸ 三套方案造型完全一致，仅毛色 / 肉垫色不同；点击页面顶部按钮即可整套实时切换预览。</div>
+  </div>
+
+  <h2>③ 15 枚指针造型</h2>
+  <div class="legend"><i></i>红色虚线圈 = 热点（点击生效点）· 每枚指针同时展示浅色 / 深色桌面效果 · 底部为 32px / 48px 实际大小</div>
+  <div class="grid" id="cards"></div>
+
+  <h2>④ 场景实测</h2>
+  <div class="win">
+    <div class="winbar"><span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span><span class="wt">小狗云文档 · 示例窗口（指针为 44px 放大演示）</span></div>
+    <div class="winbody">
+      <div class="wtool">
+        <span class="wbtn">新建</span><span class="wbtn">打开</span><span class="wbtn pri" data-cur="up">保存</span>
+        <span class="wbtn" data-cur="normal" style="margin-left:auto;">更多</span>
+      </div>
+      <div class="wtext">
+        <p>拉布拉多寻回犬是一种中大型犬类，性格温和、聪明且对人友善，<span class="hl" data-cur="text">经常被选作</span>导盲犬、搜救犬和警犬，是世界范围内最受欢迎的家庭伴侣犬之一。</p>
+        <p>占位文字第二行：对人类和其他动物都很友好，几乎不具备攻击性，喜欢衔取物品和游泳……</p>
+      </div>
+      <div class="wrow">
+        <span class="wlink" data-cur="link">查看领养指南 →</span>
+        <div class="wprog" data-cur="busy"><i></i></div>
+        <span class="wpt">正在同步…</span>
+      </div>
+      <div class="wresize" data-cur="d1"></div>
+    </div>
+  </div>
+  <div class="cap">热点精确对位：按钮中心 = 伸爪趾尖 · 文本 = 工字梁中心 · 链接 = 伸爪趾尖 · 进度条 = 骨头中心 · 右下角 = 对角爪垫轴心</div>
+
+  <h2>⑤ 动画设计（.ani · 8 帧 @10fps 循环）</h2>
+  <div class="animRow" id="anim"></div>
+
+  <h2>⑥ 规格与交付物（批准后产出）</h2>
+  <div class="specs">
+    ① 图标尺寸：<code>32×32</code> 标准版 + <code>48×48</code> 大尺寸版（4× 超采样抗锯齿渲染）；<br>
+    ② 文件格式：静态指针 <code>.cur</code> × 13，动画指针 <code>.ani</code> × 2（busy / work），文件名与 Windows 标准光标一一对应，可在「控制面板 → 鼠标 → 指针」逐个替换；<br>
+    ③ 交付内容：Python 生成脚本（一份几何数据同时驱动本预览与成品，换配色只改常量）+ 三套配色的完整输出 + <code>INSTALL.inf</code> 一键安装包（右键"安装"即整套应用）+ 中文使用说明；<br>
+    ④ 热点与系统原生习惯一致：箭头 / 伸爪在左上趾尖，文本与缩放类在中心，笔尖在笔尖，忙碌在骨头中心。
+  </div>
+
+  <div class="footer">汪汪指针 DogPaw Cursors · 设计稿 v2 · 2026-09-02 · 批准配色与造型后进入代码生成阶段</div>
+
+<script>
+const RED='#E5433D';
+const SCHEMES={
+ A:{name:'A · 黄金拉布拉多',short:'黄金',desc:'最经典的拉布拉多色：奶金被毛、巧克力肉垫、深可可描边。温暖、辨识度高，任何桌面壁纸下都清晰。',fur:'#EBD5A3',pad:'#7C4B27',padH:'#A87748',out:'#3A2412',acc:'#D9A441',bone:'#FFF6E4'},
+ B:{name:'B · 巧克力拉布拉多',short:'巧克力',desc:'整只巧克力色的沉稳方案，肉垫用深咖与浅咖高光区分层次，气质更酷。',fur:'#6B4526',pad:'#452712',padH:'#7A5433',out:'#241507',acc:'#C9963F',bone:'#FFF6E4'},
+ C:{name:'C · 黑色拉布拉多',short:'黑色',desc:'全黑剪影风，使用习惯最接近系统默认指针；骨头与肉垫高光用奶油色 / 灰咖提亮。',fur:'#3F3D42',pad:'#58535D',padH:'#7E7883',out:'#0F0E12',acc:'#C9963F',bone:'#FFF6E4'},
+};
+let cur='A', SC=SCHEMES.A;
+const ST=()=>`fill="${SC.fur}" stroke="${SC.out}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+
+function svgWrap(inner){return `<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;}
+function hot(x,y){return `<g><circle cx="${x}" cy="${y}" r="2.6" fill="none" stroke="${RED}" stroke-width="0.7" stroke-dasharray="1.3 1.1"/><line x1="${x-4}" y1="${y}" x2="${x-2.9}" y2="${y}" stroke="${RED}" stroke-width="0.7"/><line x1="${x+2.9}" y1="${y}" x2="${x+4}" y2="${y}" stroke="${RED}" stroke-width="0.7"/><line x1="${x}" y1="${y-4}" x2="${x}" y2="${y-2.9}" stroke="${RED}" stroke-width="0.7"/><line x1="${x}" y1="${y+2.9}" x2="${x}" y2="${y+4}" stroke="${RED}" stroke-width="0.7"/></g>`;}
+
+/* ---------- 零件 ---------- */
+function pawBody(){
+return `<g ${ST()}>
+ <ellipse cx="8.0" cy="13.8" rx="3.2" ry="4.3" transform="rotate(-22 8 13.8)"/>
+ <ellipse cx="13.4" cy="9.8" rx="3.6" ry="4.7" transform="rotate(-7 13.4 9.8)"/>
+ <ellipse cx="19.4" cy="9.8" rx="3.6" ry="4.7" transform="rotate(7 19.4 9.8)"/>
+ <ellipse cx="24.8" cy="13.8" rx="3.2" ry="4.3" transform="rotate(22 24.8 13.8)"/>
+ <path d="M16.4,15.2 C20.8,14.4 25.0,17.0 25.8,20.6 C26.5,24.2 24.7,27.6 21.9,28.9 C20.2,29.7 18.4,29.2 16.4,27.9 C14.4,29.2 12.6,29.7 10.9,28.9 C8.1,27.6 6.3,24.2 7.0,20.6 C7.8,17.0 12.0,14.4 16.4,15.2 Z"/>
+</g>
+<g fill="${SC.pad}">
+ <ellipse cx="8.0" cy="13.8" rx="1.7" ry="2.5" transform="rotate(-22 8 13.8)"/>
+ <ellipse cx="13.4" cy="9.8" rx="1.9" ry="2.8" transform="rotate(-7 13.4 9.8)"/>
+ <ellipse cx="19.4" cy="9.8" rx="1.9" ry="2.8" transform="rotate(7 19.4 9.8)"/>
+ <ellipse cx="24.8" cy="13.8" rx="1.7" ry="2.5" transform="rotate(22 24.8 13.8)"/>
+ <path d="M16.4,17.1 C19.7,16.5 22.9,18.5 23.6,21.3 C24.2,24.0 22.8,26.6 20.7,27.6 C19.4,28.2 17.9,27.9 16.4,27.0 C14.9,27.9 13.4,28.2 12.1,27.6 C10.0,26.6 8.6,24.0 9.2,21.3 C9.9,18.5 13.1,16.5 16.4,17.1 Z"/>
+</g>
+<ellipse cx="20.2" cy="20.1" rx="1.5" ry="0.85" fill="${SC.padH}" transform="rotate(24 20.2 20.1)"/>`;
+}
+function arrowPaw(withTail){
+ const t=`translate(-3,-5.1) rotate(-36 16.4 17)`;
+ const tail=`<path d="M20.6,21.0 L27.8,27.9 L25.0,28.9 L18.9,22.5 Z" ${ST()}/>`;
+ return (withTail?tail:'')+`<g transform="${t}">${pawBody()}</g>`;
+}
+function workPaw(){
+ return `<g transform="translate(-3,-5.1) rotate(-36 16.4 17)"><g transform="translate(2.2,2.6) scale(0.88)">${pawBody()}</g></g>`;
+}
+function arc(cx,cy,r,a0,a1){
+ const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+ const[x0,y0]=p(a0),[x1,y1]=p(a1);
+ return `M${x0.toFixed(2)},${y0.toFixed(2)} A${r},${r} 0 ${(a1-a0)>180?1:0} 1 ${x1.toFixed(2)},${y1.toFixed(2)}`;
+}
+function ring(cx,cy,r){
+ return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${SC.bone}" stroke="${SC.out}" stroke-width="2"/>
+ <path d="${arc(cx,cy,r,-90,25)}" stroke="${SC.acc}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+}
+function bone(cx,cy,len,rot){
+ const l=len/2,r=len*0.16,k=l-r*0.9;
+ return `<g transform="translate(${cx} ${cy}) rotate(${rot})"><g ${ST()}>
+  <rect x="${-k}" y="${-r*0.62}" width="${2*k}" height="${r*1.24}" rx="${r*0.6}"/>
+  <circle cx="${-k}" cy="${-r*0.55}" r="${r}"/><circle cx="${-k}" cy="${r*0.55}" r="${r}"/>
+  <circle cx="${k}" cy="${-r*0.55}" r="${r}"/><circle cx="${k}" cy="${r*0.55}" r="${r}"/>
+ </g></g>`;
+}
+function crosshair(){
+ return `<g stroke="${SC.out}" stroke-width="1.7" stroke-linecap="round">
+  <line x1="16" y1="1.6" x2="16" y2="30.4"/><line x1="1.6" y1="16" x2="30.4" y2="16"/></g>
+ <ellipse cx="16" cy="16" rx="2.6" ry="2.2" fill="${SC.pad}" stroke="${SC.out}" stroke-width="1.2"/>`;
+}
+function ibeam(){
+ return `<path d="M11.6,4.2 L20.4,4.2 L20.4,6.8 L17.5,6.8 L17.5,25.2 L20.4,25.2 L20.4,27.8 L11.6,27.8 L11.6,25.2 L14.5,25.2 L14.5,6.8 L11.6,6.8 Z" fill="${SC.bone}" stroke="${SC.out}" stroke-width="1.6" stroke-linejoin="round"/>
+ <circle cx="16" cy="16" r="1.3" fill="${SC.pad}"/>`;
+}
+function pen(){
+ return `<g ${ST()}>
+  <path d="M21.6,6.6 L24.0,4.2 A2.5 2.5 0 0 1 27.8,8.0 L25.4,10.4 Z" fill="${SC.acc}"/>
+  <path d="M8.4,19.8 L21.6,6.6 L25.4,10.4 L12.2,23.6 Z"/>
+  <path d="M4.6,27.4 L8.4,19.8 L12.2,23.6 Z" fill="${SC.pad}"/>
+ </g>
+ <path d="M4.6,27.4 L7.6,22.9" stroke="${SC.out}" stroke-width="0.9" fill="none"/>
+ <g fill="${SC.pad}" transform="rotate(-45 17 14)">
+  <circle cx="15.0" cy="12.2" r="1.25"/><circle cx="17" cy="11.7" r="1.25"/><circle cx="19.0" cy="12.2" r="1.25"/>
+  <ellipse cx="17" cy="15.4" rx="2.7" ry="2.2"/>
+ </g>`;
+}
+function noCursor(){
+ return `<g transform="translate(2.9,2.6) scale(0.82)">${pawBody()}</g>
+ <circle cx="16" cy="16" r="10.2" fill="${SC.fur}" opacity="0.45"/>
+ <circle cx="16" cy="16" r="10.2" fill="none" stroke="${SC.bone}" stroke-width="5" opacity="0.9"/>
+ <circle cx="16" cy="16" r="10.2" fill="none" stroke="${RED}" stroke-width="3.2"/>
+ <line x1="8.8" y1="8.8" x2="23.2" y2="23.2" stroke="${RED}" stroke-width="3.2" stroke-linecap="round"/>`;
+}
+/* 双向箭头：箭头随方向旋转，爪垫轴心永远正立 */
+function resizeHub(){
+ return `<g fill="${SC.pad}" stroke="${SC.out}" stroke-width="1.6">
+  <ellipse cx="16" cy="15.6" rx="3.1" ry="2.6"/></g>
+ <circle cx="13.3" cy="12.4" r="1.15" fill="${SC.pad}"/>
+ <circle cx="18.7" cy="12.4" r="1.15" fill="${SC.pad}"/>`;
+}
+function vArrowOnly(){
+ return `<g ${ST()}>
+  <path d="M16,2.2 L21.2,9.4 L17.6,9.4 L17.6,22.6 L21.2,22.6 L16,29.8 L10.8,22.6 L14.4,22.6 L14.4,9.4 L10.8,9.4 Z"/></g>`;
+}
+const vArrow=vArrowOnly()+resizeHub();
+const hArrow=`<g transform="rotate(90 16 16)">${vArrowOnly()}</g>`+resizeHub();
+const d1Arrow=`<g transform="rotate(-45 16 16)">${vArrowOnly()}</g>`+resizeHub();
+const d2Arrow=`<g transform="rotate(45 16 16)">${vArrowOnly()}</g>`+resizeHub();
+function moveCursor(){
+ return `<g ${ST()}>
+  <rect x="14.7" y="5.4" width="2.6" height="21.2"/>
+  <rect x="5.4" y="14.7" width="21.2" height="2.6"/>
+  <path d="M16,1.6 L20.8,8.2 L11.2,8.2 Z"/>
+  <path d="M16,30.4 L20.8,23.8 L11.2,23.8 Z"/>
+  <path d="M1.6,16 L8.2,11.2 L8.2,20.8 Z"/>
+  <path d="M30.4,16 L23.8,11.2 L23.8,20.8 Z"/>
+ </g>
+ <g fill="${SC.pad}" stroke="${SC.out}" stroke-width="1.7">
+  <ellipse cx="16" cy="16.6" rx="3.7" ry="3.1"/>
+ </g>
+ <circle cx="13.0" cy="13.4" r="1.25" fill="${SC.pad}"/>
+ <circle cx="19.0" cy="13.4" r="1.25" fill="${SC.pad}"/>`;
+}
+/* 伸爪手型 v2：馒头形狗爪斜指左上 —— 顶端三瓣趾肚、掌面三颗肉豆+掌垫、底部圆角袖口 */
+function pointPaw(){
+ return `<g transform="rotate(-28 16 15)">
+  <g ${ST()}>
+   <path d="M10.6,4.2 C8.4,4.6 7.2,5.8 7.2,7.8 L7.2,17.4 C7.2,20.9 9.4,23.1 12.8,23.1 L19.2,23.1 C22.6,23.1 24.8,20.9 24.8,17.4 L24.8,7.8 C24.8,6.0 23.8,4.6 22.2,4.2 C21.4,2.0 19.2,2.0 18.4,4.2 C17.6,1.9 15.4,1.9 14.6,4.2 C13.8,2.0 11.6,2.0 10.8,4.2 C10.75,4.2 10.68,4.2 10.6,4.2 Z"/>
+  </g>
+  <g fill="${SC.pad}">
+   <ellipse cx="10.8" cy="9.4" rx="1.55" ry="1.95" transform="rotate(-9 10.8 9.4)"/>
+   <ellipse cx="16" cy="8.2" rx="1.55" ry="1.95"/>
+   <ellipse cx="21.2" cy="9.4" rx="1.55" ry="1.95" transform="rotate(9 21.2 9.4)"/>
+   <path d="M16,11.9 C18.4,11.6 20.5,13.0 20.9,15.1 C21.3,17.1 20.2,18.9 18.5,19.5 C17.6,19.8 16.8,19.6 16,19.1 C15.2,19.6 14.4,19.8 13.5,19.5 C11.8,18.9 10.7,17.1 11.1,15.1 C11.5,13.0 13.6,11.6 16,11.9 Z"/>
+  </g>
+  <ellipse cx="18.6" cy="15.4" rx="1.2" ry="0.7" fill="${SC.padH}" transform="rotate(20 18.6 15.4)"/>
+  <path d="M7.2,23.1 L24.8,23.1 L24.8,26.0 C24.8,27.2 23.8,28.1 22.6,28.0 L9.4,28.0 C8.2,28.1 7.2,27.2 7.2,26.0 Z" fill="${SC.fur}" stroke="${SC.out}" stroke-width="1.8" stroke-linejoin="round"/>
+ </g>`;
+}
+const pointShift=pointPaw();
+function linkBadge(){
+ return `<path d="M21.8,18.6 L29.8,26.6 L26.5,27.1 L28.4,30.8 L26.1,31.9 L24.3,28.3 L21.8,30.8 Z" fill="${SC.bone}" stroke="${SC.out}" stroke-width="1.5" stroke-linejoin="round"/>`;
+}
+
+/* ---------- 卡片 ---------- */
+const cards=[
+ {id:'normal',n:'正常选择',f:'arrow.cur',hot:[4,4],s:arrowPaw(true),d:'整只爪子左倾 36° 当箭头，<b>左上趾尖=热点</b>，短尾巴保留箭头方向感。'},
+ {id:'help',n:'帮助选择',f:'help.cur',hot:[4,4],s:arrowPaw(false)+`<text x="26" y="28" text-anchor="middle" font-family="Arial" font-weight="900" font-size="13" fill="${SC.out}" stroke="${SC.bone}" stroke-width="2.5" paint-order="stroke">?</text>`,d:'主爪 + 右下角加粗问号（奶油描边，深色背景可读）。'},
+ {id:'work',n:'后台运行',f:'work.ani',hot:[5,5],s:workPaw()+ring(25.2,25.2,3.9),d:'主爪略缩小上移，右下角进度环：<b>金色进度弧循环旋转</b>。'},
+ {id:'busy',n:'忙碌',f:'busy.ani',hot:[16,16],s:bone(16,16,20,-20),d:'见下方动画分解：<b>大骨头原地旋转</b>，呼应"狗狗等骨头"。'},
+ {id:'cross',n:'精度选择',f:'cross.cur',hot:[16,16],s:crosshair(),d:'细十字线，中心藏一颗巧克力色小爪垫。'},
+ {id:'text',n:'文本选择',f:'text.cur',hot:[16,16],s:ibeam(),d:'经典工字梁 + 中心爪垫点，选字位置一目了然。'},
+ {id:'pen',n:'手写',f:'pen.cur',hot:[5,27],s:pen(),d:'斜握铅笔：金色笔尾、巧克力笔尖，笔杆盖一枚爪印章。'},
+ {id:'no',n:'不可用',f:'no.cur',hot:[16,16],s:noCursor(),d:'爪子加红色禁止圈（奶油白衬边，深色背景醒目）。'},
+ {id:'v',n:'垂直调整',f:'vResize.cur',hot:[16,16],s:vArrow,d:'上下双向箭头，中心小爪垫当轴心（始终正立）。'},
+ {id:'h',n:'水平调整',f:'hResize.cur',hot:[16,16],s:hArrow,d:'同上，左右方向。'},
+ {id:'d1',n:'对角调整 ↖↘',f:'d1Resize.cur',hot:[16,16],s:d1Arrow,d:'同上，左上-右下方向。'},
+ {id:'d2',n:'对角调整 ↗↙',f:'d2Resize.cur',hot:[16,16],s:d2Arrow,d:'同上，右上-左下方向。'},
+ {id:'move',n:'移动',f:'move.cur',hot:[16,16],s:moveCursor(),d:'四向箭头，巧克力爪垫居中坐镇。'},
+ {id:'up',n:'备选选择',f:'up.cur',hot:[5,6],s:pointShift,d:'<b>重新设计</b>："伸爪"点击手型 —— 馒头形狗爪斜指左上，顶端三瓣趾肚，掌面三颗肉豆+掌垫，底部圆角袖口。'},
+ {id:'link',n:'链接选择',f:'link.cur',hot:[5,6],s:pointShift+linkBadge(),d:'伸爪 + 右下角小箭头，表示"这是一个链接"。'},
+];
+const cardMap={}; cards.forEach(c=>cardMap[c.id]=c);
+
+function renderCards(){
+ document.getElementById('cards').innerHTML=cards.map((c,i)=>{
+  const real=[[32,'#FBF8F2'],[32,'#423A32'],[48,'#FBF8F2'],[48,'#423A32']]
+   .map(([sz,bg])=>`<div class="rb" style="background:${bg};height:${sz+16}px">${svgWrap(c.s).replace('<svg ','<svg style="width:'+sz+'px;height:'+sz+'px" ')}<em>${sz}px</em></div>`).join('');
+  return `<div class="card">
+   <h3><span class="no">№${String(i+1).padStart(2,'0')}</span>${c.n}<span class="tag ${c.f.endsWith('.ani')?'ani':''}">${c.f}</span></h3>
+   <div class="stage">
+    <div class="cell light">${svgWrap(c.s+hot(c.hot[0],c.hot[1])).replace('<svg ','<svg class="big" ')}</div>
+    <div class="cell dark">${svgWrap(c.s).replace('<svg ','<svg class="big" ')}</div>
+   </div>
+   <div class="real"><span class="lbl">实际大小</span>${real}</div>
+   <div class="meta">热点 <b>(${c.hot[0]},${c.hot[1]})</b>　·　${c.d}</div>
+  </div>`;}).join('');
+ /* 场景实测 pins */
+ document.querySelectorAll('[data-cur]').forEach(el=>{
+  el.querySelectorAll('.pin').forEach(p=>p.remove());
+  const c=cardMap[el.dataset.cur]; if(!c) return;
+  const s=44/32, d=document.createElement('div');
+  d.className='pin'; d.innerHTML=svgWrap(c.s);
+  d.style.transform=`translate(${(-c.hot[0]*s).toFixed(1)}px,${(-c.hot[1]*s).toFixed(1)}px)`;
+  el.appendChild(d);
+ });
+}
+function renderSwitcher(){
+ document.getElementById('switcher').innerHTML=Object.entries(SCHEMES).map(([k,s])=>
+  `<button class="swbtn ${k===cur?'on':''}" data-k="${k}" style="--f:${s.fur};--o:${s.out}"><i></i><b>${s.short}</b><small>${s.name.split('· ')[1]}</small></button>`).join('');
+ document.querySelectorAll('.swbtn').forEach(b=>b.onclick=()=>{cur=b.dataset.k;SC=SCHEMES[cur];renderAll();});
+}
+function renderPal(){
+ document.getElementById('palMain').innerHTML=`
+  <div class="palName">${SC.name}</div><div class="palDesc">${SC.desc}</div>
+  <div class="swatches">${[[SC.fur,'被毛 / 主体填充'],[SC.pad,'肉垫 / 彩蛋'],[SC.out,'统一描边'],[SC.acc,'点缀金 · 环/笔尾'],[SC.bone,'骨头白 / 高光衬边'],[RED,'警示红 · 禁止圈']]
+   .map(p=>`<div class="sw"><div class="c" style="background:${p[0]}"></div>${p[1]}<small>${p[0]}</small></div>`).join('')}</div>`;
+}
+function renderAnim(){
+ const boneRow=[0,1,2,3].map(i=>`<div class="frame">${svgWrap(bone(16,16,20,-20+i*45))}<div>busy 第${i*2+1}帧（转${i*45}°）</div></div>`).join('<span class="arrow">➜</span>');
+ const ringRow=[0,1,2,3].map(i=>`<div class="frame">${svgWrap(`<circle cx="16" cy="16" r="6.2" fill="${SC.bone}" stroke="${SC.out}" stroke-width="2"/><path d="${arc(16,16,6.2,-90+i*72,-90+i*72+115)}" stroke="${SC.acc}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`)}<div>work 环 第${i*2+1}帧</div></div>`).join('<span class="arrow">➜</span>');
+ document.getElementById('anim').innerHTML=`
+  <div style="display:flex;flex-direction:column;gap:14px;width:100%;">
+   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    ${boneRow}
+    <div class="animNote"><b>忙碌 busy = 骨头旋转</b><br>等待时一根大骨头原地打转，8 帧每帧转 45°，10fps 无缝循环。</div>
+   </div>
+   <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+    ${ringRow}
+    <div class="animNote"><b>后台运行 work = 爪子 + 金色进度环</b><br>主爪右下角小圆环内，金色进度弧循环旋转，弱化"卡住"的焦虑感。</div>
+   </div>
+  </div>`;
+}
+function renderHero(){
+ document.getElementById('heroPaw').innerHTML=svgWrap(`<g transform="rotate(-18 16 16)">${pawBody()}</g>`);
+}
+function renderAll(){renderSwitcher();renderPal();renderCards();renderAnim();renderHero();}
+renderAll();
+</script>
+</body>
+</html>

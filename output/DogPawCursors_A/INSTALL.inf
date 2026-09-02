@@ -1,0 +1,44 @@
+[Version]
+signature="$CHICAGO$"
+
+[DefaultInstall]
+CopyFiles = Scheme.Copy
+UpdateInis = Scheme.Ini
+
+[DestinationDirs]
+Scheme.Copy = 10,"DogPawCursors_A"
+
+[Scheme.Copy]
+arrow.cur
+help.cur
+work.ani
+busy.ani
+cross.cur
+text.cur
+pen.cur
+no.cur
+vResize.cur
+hResize.cur
+d1Resize.cur
+d2Resize.cur
+move.cur
+up.cur
+link.cur
+
+[Scheme.Ini]
+control.ini,cursors,,""
+control.ini,cursors,Arrow="%10%\DogPawCursors_A\arrow.cur"
+control.ini,cursors,Help="%10%\DogPawCursors_A\help.cur"
+control.ini,cursors,AppStarting="%10%\DogPawCursors_A\work.ani"
+control.ini,cursors,Wait="%10%\DogPawCursors_A\busy.ani"
+control.ini,cursors,Crosshair="%10%\DogPawCursors_A\cross.cur"
+control.ini,cursors,IBeam="%10%\DogPawCursors_A\text.cur"
+control.ini,cursors,NWPen="%10%\DogPawCursors_A\pen.cur"
+control.ini,cursors,No="%10%\DogPawCursors_A\no.cur"
+control.ini,cursors,SizeNS="%10%\DogPawCursors_A\vResize.cur"
+control.ini,cursors,SizeWE="%10%\DogPawCursors_A\hResize.cur"
+control.ini,cursors,SizeNWSE="%10%\DogPawCursors_A\d1Resize.cur"
+control.ini,cursors,SizeNESW="%10%\DogPawCursors_A\d2Resize.cur"
+control.ini,cursors,SizeAll="%10%\DogPawCursors_A\move.cur"
+control.ini,cursors,UpArrow="%10%\DogPawCursors_A\up.cur"
+control.ini,cursors,Hand="%10%\DogPawCursors_A\link.cur"
