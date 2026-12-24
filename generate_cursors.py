@@ -335,7 +335,7 @@ def write_cur(fobj, images, hotspots):
         w, h = img.size
         k = w / GRID
         data = encode_bitmap(img)
-        entries.append(struct.pack("<BBBBHHII", w, h, 0, 0, round(hx * k), round(hy * k),
+        entries.append(struct.pack("<BBBBHHII", w % 256, h % 256, 0, 0, min(w-1, round(hx * k)), min(h-1, round(hy * k)),
                                    len(data), offset))
         blobs.append(data)
         offset += len(data)
@@ -525,7 +525,12 @@ def main():
     ap.add_argument("--sizes", default="32,48", help="嵌入 .cur 的尺寸，逗号分隔，如 32 或 32,48")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "output"))
     args = ap.parse_args()
-    TARGET_SIZES = tuple(int(s) for s in args.sizes.split(","))
+    try:
+        TARGET_SIZES = tuple(dict.fromkeys(int(s) for s in args.sizes.split(",")))
+    except ValueError:
+        ap.error("--sizes 需要逗号分隔的整数，例如 32,48")
+    if any(not 16 <= size <= 256 for size in TARGET_SIZES):
+        ap.error("--sizes 尺寸范围为 16 至 256 像素")
     keys = ["A", "B", "C"] if args.scheme == "all" else [args.scheme]
     for k in keys:
         generate(k, args.out)
